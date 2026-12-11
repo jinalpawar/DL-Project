@@ -1,0 +1,9 @@
+\contentsline {section}{\numberline {1}Introduction}{2}{}%
+\contentsline {section}{\numberline {2}The Paper: Deep Residual Learning for Image Recognition}{2}{}%
+\contentsline {section}{\numberline {3}Model Architectures: Plain and Residual}{2}{}%
+\contentsline {section}{\numberline {4}CIFAR10 Dataset}{2}{}%
+\contentsline {section}{\numberline {5}Our Implmentation}{2}{}%
+\contentsline {section}{\numberline {6}Results}{2}{}%
+\contentsline {section}{\numberline {7}Deviations from the paper}{2}{}%
+\contentsline {section}{\numberline {8}Issues faced}{2}{}%
+\contentsline {section}{\numberline {9}Conclusion}{2}{}%
