@@ -25,7 +25,7 @@
 % \usepackage{minted}
 
 \title{Deep Residual Networks}
-\author{Jinal Pawar, Roald Van ?}
+\author{Jinal Pawar, Roald Van den Bergh}
 \date{December 2026}
 
 \begin{document}
@@ -36,14 +36,44 @@
 \section{Introduction}
 For this project, we have chosen to follow Deep Residual Networks option where we have trained 4 Plain and 4 Residual Networks on CIFAR10 Dataset, as carried out in the original paper. We carried this out on a shared Google Colab notebook with multiple Google accounts for GPU usage.
 
-\section{The Paper: Deep Residual Learning for Image Recognition}
+\section{The Paper}
+The authors discuss the idea of degrading performance for deeper networks. 
+They mention that deep networks naturally integrate low/mid/high-level features and classifiers in an end-to-end multi-layer fashion, and the “levels” of features can be enriched by the number of stacked layers (depth).
 
+\subsection{Problems}
+When deeper networks are able to start converging, a degradation problem has been exposed: with the network depth increasing, accuracy gets saturated (which might be unsurprising) and then degrades rapidly. Unexpectedly, such degradation is not caused by overfitting, and adding more layers to a suitably deep model leads to higher training error. The authors aim to solve this unexpected behaviour. 
 
-\section{Model Architectures: Plain and Residual}
+\subsection{Solution} 
+The authors deduce that if the added layers can be constructed as identity mappings, the training error for a deeper model should not be worse than a shallower model. The degradation problem suggests that the solvers might have difficulties in approximating identity mappings by multiple nonlinear layers. The proposed solution performs identity mapping by shortcut connections as follows:
+$$y= \mathcal{F}(x, \{W_{i}\}) + x.$$
 
-\section{CIFAR10 Dataset}
+With the residual learning re-formulation, if identity mappings are optimal, the solvers may simply drive the weights of the multiple nonlinear layers toward zero to approach identity mappings.
+
+\section{Model Architectures}
+\subsection{Plain Network}
+The plain network models consist of convolutional layers with mostly 3×3 filters which follow two rules: 
+\begin{enumerate}
+    \item for the same output feature map size, the layers have the same number of filters;
+    \item if the feature map size is halved, the number of filters is doubled so as to preserve the time complexity per layer. 
+\end{enumerate}
+The network ends with a global average pooling layer and a 1000-way fully-connected layer with softmax.
+
+\subsection{Residual Network}
+The Residual network model remains exactly same as Plain network, with the addition of shortcut connections. To account for the change in dimensions, they perform identity mapping with extra zero entries padded for increasing dimensions
 
 \section{Our Implmentation}
+We carry out the second experiment mentioned in the paper: Train 4 plain and 4 residual network models on the CIFAR10 dataset.
+This dataset consists of 50k training images and 10k testing images in 10 classes. The images are 32x32 pixels with 3 channels. 
+
+\subsection{Data Preprocessing}
+We perform the same transforms for data augmentation as performed in the paper: 
+\begin{itemize}
+    \item 4 pixels padded on each side
+    \item a 32×32 random crop sampled from the padded image OR its horizontal flip
+\end{itemize}
+For testing, we only evaluate the single view of the original 32×32 image
+
+\subsection{Resnet Class}
 
 \section{Results}
 
