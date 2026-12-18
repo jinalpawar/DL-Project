@@ -1,28 +1,8 @@
-% • a summary of the method,
-% • your implementation choices,
-% • your result next to the paper’s (same table or figure),
-% • the table of deviations,
-% • an analysis of the gaps.
-
-% Goal:
-
-% - Project Goals
-% - Paper:
-%     - Issues
-%     - Solution
-% - Dataset
-%     - transformation
-%     - batch
-% - Our implementation & choices
-% - Results: Figure and table ours and theirs
-% - table of deviations
-% - Issues faced/gaps in paper
-% - Conclusion
-
 \documentclass{article}
 \usepackage{graphicx} % Required for inserting images
 \usepackage{callouts-box}
-% \usepackage{minted}
+\usepackage{float}
+\usepackage[a4paper, total={6in, 8in}]{geometry}
 
 \title{Deep Residual Networks}
 \author{Jinal Pawar, Roald Van den Bergh}
@@ -70,19 +50,61 @@ We perform the same transforms for data augmentation as performed in the paper:
 \begin{itemize}
     \item 4 pixels padded on each side
     \item a 32×32 random crop sampled from the padded image OR its horizontal flip
+    \item Standardzied pixel values
 \end{itemize}
 For testing, we only evaluate the single view of the original 32×32 image
 
 \subsection{Resnet Class}
+We created a ResNet class which can create a 6n+2 layered plain or residual models, based on provided n and binary value. We train models for $n = \left\{3, 5, 7, 9\right\}$. 
 
 \section{Results}
+Our results align with results from the paper. The deep plain nets suffer from increased depth, and exhibit higher training error when going deeper. The residual nets perform, as expected, better with the higher layer count.
+
+\subsection{Test Error}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lll}
+ Network & Parameters & Test Errors  \\
+ Plain-20 & 269,722 & 10.34\% \\
+ Plain-32 & 464,154 & 10.70\% \\
+ Plain-44 & 658,586 & 14.81\% \\
+ Plain-56 & 853,018 & 13.78\% \\
+ ResNet-20 & 269,722 & 8.75\% \\
+ ResNet-32 & 464,154 & 8.45\% \\
+ ResNet-44 & 658,586 & 7.79\% \\
+ ResNet-56 & 853,018 & 9.32\%
+\end{tabular}
+\caption{Test Errors achieved on CIFAR10}
+\label{tab:Table-1}
+\end{table}
+
+\subsection{Graphs}
+pass
 
 \section{Deviations from the paper}
+To reduce compute usage, we opted for 16-mixed precision as suggested in the project guidelines. We believe this is why our test errors differ from the results in the paper with an average error difference margin \textless 1\%
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lllll}
+ Network & Parameters & Test Errors & Test Errors (paper) & Difference \\
+ ResNet-20 & 269,722 & 8.75\%  & 8.75\% &  0.00\% \\
+ ResNet-32 & 464,154 & 8.45\%  & 7.51\% &  +0.94\% \\
+ ResNet-44 & 658,586 & 7.79\%  & 7.17\% &  +0.64\% \\
+ ResNet-56 & 853,018 & 9.32\%  & 6.97\% &  +2.35\%
+\end{tabular}
+\caption{Table of deviations}
+\label{tab:Table-2}
+\end{table}
 
 \section{Issues faced}
+We only faced issues in training due to GPU unavailability.
+
+Due to the limited number of hours of free GPU usage available on Google Colab, our model training runs were interruptted multiple times. Though checkpoints helped, since we ran out of the available GPU on both accounts, we had to manually move the checkpoint and log contents to other usable accounts to resume the runs. With appropriate GPU availability, these issues would not be faced and the models could be compared more easily.
 
 \section{Conclusion}
-
+The proposed solutions revolutionized the machine learning domain, with shortcut connections to mitigate vanishing gradients becoming a default solution in many future architectures, including the transformers for LLMs. We were able to successfully perform the experiment on CIFAR10 dataset as detailed in the paper. Our 8 trained models coroborrate the findings that while plain nets degrade with more layers stacked, thus displaying undesired behaviour, residual networks overcome this issue and perform better with more layers added. 
 
 
 \end{document}

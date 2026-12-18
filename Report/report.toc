@@ -7,8 +7,10 @@
 \contentsline {subsection}{\numberline {3.2}Residual Network}{3}{}%
 \contentsline {section}{\numberline {4}Our Implmentation}{3}{}%
 \contentsline {subsection}{\numberline {4.1}Data Preprocessing}{3}{}%
-\contentsline {subsection}{\numberline {4.2}Resnet Class}{4}{}%
-\contentsline {section}{\numberline {5}Results}{4}{}%
+\contentsline {subsection}{\numberline {4.2}Resnet Class}{3}{}%
+\contentsline {section}{\numberline {5}Results}{3}{}%
+\contentsline {subsection}{\numberline {5.1}Test Error}{4}{}%
+\contentsline {subsection}{\numberline {5.2}Graphs}{4}{}%
 \contentsline {section}{\numberline {6}Deviations from the paper}{4}{}%
 \contentsline {section}{\numberline {7}Issues faced}{4}{}%
 \contentsline {section}{\numberline {8}Conclusion}{4}{}%
