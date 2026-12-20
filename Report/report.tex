@@ -3,6 +3,15 @@
 \usepackage{callouts-box}
 \usepackage{float}
 \usepackage[a4paper, total={6in, 8in}]{geometry}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Overleaf Example},
+    pdfpagemode=FullScreen,
+    }
 
 \title{Deep Residual Networks}
 \author{Jinal Pawar, Roald Van den Bergh}
@@ -15,6 +24,8 @@
 
 \section{Introduction}
 For this project, we have chosen to follow the Deep Residual Networks option where trained 4 Plain and 4 Residual Networks on CIFAR10 Dataset, as carried out in the original paper. We carried this out on a shared Google Colab notebook with multiple Google accounts for GPU usage.
+
+Our Checkpoints and Logs can be found on this \href{https://drive.google.com/drive/folders/11vFmb7L5-v_TEFm5vk6sbqjCCQBHnqYt?usp=sharing}{Google Drive Folder}.
 
 \section{The Paper}
 The authors discuss the idea of degrading performance for deeper networks. 
@@ -49,7 +60,8 @@ This dataset consists of 50k training images and 10k testing images in 10 classe
 We perform the same data augmentations as performed in the paper: 
 \begin{itemize}
     \item 4 pixels added on each side
-    \item a 32×32 random crop sampled from the padded image OR its horizontal flip
+    \item a random horizontal flip
+    \item a 32×32 random crop sampled from the padded image 
     \item Standardized pixel values
 \end{itemize}
 For testing, we only evaluate the single view of the original 32×32 image
@@ -60,6 +72,8 @@ We created a ResNet class which can create a 6n+2 layered plain or residual mode
 \section{Results}
 Our results align with results from the paper, except for ResNet56. The deep plain nets suffer from increased depth, and exhibit higher training error when going deeper. The residual nets perform, as expected, better with the higher layer count.
 ResNet56 displays unexpected behaviour, despite repeated separate trials. 
+
+A secondary issue we faced was due to the lack of compute from google colab. Due to manual rerunning and incorrect checkpoint initialization, our plain net logs seem to have lost data for first few iterations. We managed to rerun and recover Plain56 successfully, which shows the correct trend as seen in the paper.
 
 \subsection{Test Error}
 
@@ -81,7 +95,12 @@ ResNet56 displays unexpected behaviour, despite repeated separate trials.
 \end{table}
 
 \subsection{Graphs}
-Our graph aligns with the paper's graph.
+
+\begin{figure}[H]
+    \includegraphics[scale=0.5]{graph.png} \newline
+    \centering
+\end{figure}
+Our graph aligns with the paper's graph where the residual network performance gets better with higher depth, except for resnet56.
 
 \section{Deviations from the paper}
 \subsection{ResNet56 deviation}
@@ -104,9 +123,9 @@ To reduce compute usage, we opted for 16-mixed precision as suggested in the pro
 \end{table}
 
 \section{Issues faced}
-We faced several issues in training due to GPU unavailability and checkpoint-related errors.
+We faced several issues in training due to GPU unavailability and checkpoint/log-related errors.
 
-Due to the limited number of hours of free GPU usage available on Google Colab, our model training runs were interrupted multiple times. Though checkpoints helped, since we ran out of the available GPU on both accounts, we had to manually move the checkpoint and log contents to other usable accounts to resume the runs. With appropriate GPU availability, these issues would not be faced and the models could be compared more easily.
+Due to the limited number of hours of free GPU usage available on Google Colab, our model training runs were interrupted multiple times. Though checkpoints helped, since we ran out of the available GPU on both accounts, we had to manually move the checkpoint and log contents to other usable accounts to resume the runs. We believe some plain net logs were lost due to this or similar logging issues. With appropriate GPU availability, these issues would not be faced and the models could be compared more easily.
 
 \section{Conclusion}
 The proposed solutions revolutionized the deep learning domain, with shortcut connections to mitigate vanishing gradients becoming a default solution in many future architectures, including the transformers for LLMs. We were able to successfully perform the experiment on CIFAR10 dataset as detailed in the paper. 7 out of our 8 trained models coroborrate the findings that while plain nets degrade with more layers stacked, thus displaying undesired behaviour, residual networks overcome this issue and perform better with more layers added. Our final model, ResNet56 displays some unexpected behaviour and has a higher test error rate for no discernable reason.
