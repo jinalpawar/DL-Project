@@ -14,7 +14,7 @@
 \maketitle
 
 \section{Introduction}
-For this project, we have chosen to follow Deep Residual Networks option where we have trained 4 Plain and 4 Residual Networks on CIFAR10 Dataset, as carried out in the original paper. We carried this out on a shared Google Colab notebook with multiple Google accounts for GPU usage.
+For this project, we have chosen to follow the Deep Residual Networks option where trained 4 Plain and 4 Residual Networks on CIFAR10 Dataset, as carried out in the original paper. We carried this out on a shared Google Colab notebook with multiple Google accounts for GPU usage.
 
 \section{The Paper}
 The authors discuss the idea of degrading performance for deeper networks. 
@@ -33,10 +33,10 @@ With the residual learning re-formulation, if identity mappings are optimal, the
 \subsection{Plain Network}
 The plain network models consist of convolutional layers with mostly 3×3 filters which follow two rules: 
 \begin{enumerate}
-    \item for the same output feature map size, the layers have the same number of filters;
+    \item for the same output feature map size, the layers must have the same number of filters;
     \item if the feature map size is halved, the number of filters is doubled so as to preserve the time complexity per layer. 
 \end{enumerate}
-The network ends with a global average pooling layer and a 1000-way fully-connected layer with softmax.
+The network ends with a global average pooling layer and a 1000-way fully-connected linear layer with a softmax function.
 
 \subsection{Residual Network}
 The Residual network model remains exactly same as Plain network, with the addition of shortcut connections. To account for the change in dimensions, they perform identity mapping with extra zero entries padded for increasing dimensions
@@ -46,16 +46,16 @@ We carry out the second experiment mentioned in the paper: Train 4 plain and 4 r
 This dataset consists of 50k training images and 10k testing images in 10 classes. The images are 32x32 pixels with 3 channels. 
 
 \subsection{Data Preprocessing}
-We perform the same transforms for data augmentation as performed in the paper: 
+We perform the same data augmentations as performed in the paper: 
 \begin{itemize}
-    \item 4 pixels padded on each side
+    \item 4 pixels added on each side
     \item a 32×32 random crop sampled from the padded image OR its horizontal flip
-    \item Standardzied pixel values
+    \item Standardized pixel values
 \end{itemize}
 For testing, we only evaluate the single view of the original 32×32 image
 
 \subsection{Resnet Class}
-We created a ResNet class which can create a 6n+2 layered plain or residual models, based on provided n and binary value. We train models for $n = \left\{3, 5, 7, 9\right\}$. 
+We created a ResNet class which can create a 6n+2 layered plain or residual models, based on provided n and boolean to indicate plain or with residuals. We train models for $n = \left\{3, 5, 7, 9\right\}$. 
 
 \section{Results}
 Our results align with results from the paper, except for ResNet56. The deep plain nets suffer from increased depth, and exhibit higher training error when going deeper. The residual nets perform, as expected, better with the higher layer count.
@@ -104,9 +104,9 @@ To reduce compute usage, we opted for 16-mixed precision as suggested in the pro
 \end{table}
 
 \section{Issues faced}
-We only faced issues in training due to GPU unavailability.
+We faced several issues in training due to GPU unavailability and checkpoint-related errors.
 
-Due to the limited number of hours of free GPU usage available on Google Colab, our model training runs were interruptted multiple times. Though checkpoints helped, since we ran out of the available GPU on both accounts, we had to manually move the checkpoint and log contents to other usable accounts to resume the runs. With appropriate GPU availability, these issues would not be faced and the models could be compared more easily.
+Due to the limited number of hours of free GPU usage available on Google Colab, our model training runs were interrupted multiple times. Though checkpoints helped, since we ran out of the available GPU on both accounts, we had to manually move the checkpoint and log contents to other usable accounts to resume the runs. With appropriate GPU availability, these issues would not be faced and the models could be compared more easily.
 
 \section{Conclusion}
 The proposed solutions revolutionized the machine learning domain, with shortcut connections to mitigate vanishing gradients becoming a default solution in many future architectures, including the transformers for LLMs. We were able to successfully perform the experiment on CIFAR10 dataset as detailed in the paper. 7 out of our 8 trained models coroborrate the findings that while plain nets degrade with more layers stacked, thus displaying undesired behaviour, residual networks overcome this issue and perform better with more layers added. Our final model, ResNet56 displays some unexpected behaviour and has a higher test error rate for no discernable reason.
