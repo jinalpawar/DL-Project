@@ -58,7 +58,8 @@ For testing, we only evaluate the single view of the original 32×32 image
 We created a ResNet class which can create a 6n+2 layered plain or residual models, based on provided n and binary value. We train models for $n = \left\{3, 5, 7, 9\right\}$. 
 
 \section{Results}
-Our results align with results from the paper. The deep plain nets suffer from increased depth, and exhibit higher training error when going deeper. The residual nets perform, as expected, better with the higher layer count.
+Our results align with results from the paper, except for ResNet56. The deep plain nets suffer from increased depth, and exhibit higher training error when going deeper. The residual nets perform, as expected, better with the higher layer count.
+ResNet56 displays unexpected behaviour, despite repeated separate trials. 
 
 \subsection{Test Error}
 
@@ -73,16 +74,20 @@ Our results align with results from the paper. The deep plain nets suffer from i
  ResNet-20 & 269,722 & 8.75\% \\
  ResNet-32 & 464,154 & 8.45\% \\
  ResNet-44 & 658,586 & 7.79\% \\
- ResNet-56 & 853,018 & 9.32\%
+ ResNet-56 & 853,018 & 9.29\%
 \end{tabular}
 \caption{Test Errors achieved on CIFAR10}
 \label{tab:Table-1}
 \end{table}
 
 \subsection{Graphs}
-pass
+Our graph aligns with the paper's graph.
 
 \section{Deviations from the paper}
+\subsection{ResNet56 deviation}
+We tried looking online for possible solutions but only suggestions for image normalizations and different configurations for momentum. However, since we are repeating the experiment from the paper, we shouldn't be facing this issue as our configurations align with that of the paper. 
+
+\subsection{Other Models}
 To reduce compute usage, we opted for 16-mixed precision as suggested in the project guidelines. We believe this is why our test errors differ from the results in the paper with an average error difference margin \textless 1\%
 
 \begin{table}[H]
@@ -92,7 +97,7 @@ To reduce compute usage, we opted for 16-mixed precision as suggested in the pro
  ResNet-20 & 269,722 & 8.75\%  & 8.75\% &  0.00\% \\
  ResNet-32 & 464,154 & 8.45\%  & 7.51\% &  +0.94\% \\
  ResNet-44 & 658,586 & 7.79\%  & 7.17\% &  +0.64\% \\
- ResNet-56 & 853,018 & 9.32\%  & 6.97\% &  +2.35\%
+ ResNet-56 & 853,018 & 9.29\%  & 6.97\% &  +2.32\%
 \end{tabular}
 \caption{Table of deviations}
 \label{tab:Table-2}
@@ -104,7 +109,10 @@ We only faced issues in training due to GPU unavailability.
 Due to the limited number of hours of free GPU usage available on Google Colab, our model training runs were interruptted multiple times. Though checkpoints helped, since we ran out of the available GPU on both accounts, we had to manually move the checkpoint and log contents to other usable accounts to resume the runs. With appropriate GPU availability, these issues would not be faced and the models could be compared more easily.
 
 \section{Conclusion}
-The proposed solutions revolutionized the machine learning domain, with shortcut connections to mitigate vanishing gradients becoming a default solution in many future architectures, including the transformers for LLMs. We were able to successfully perform the experiment on CIFAR10 dataset as detailed in the paper. Our 8 trained models coroborrate the findings that while plain nets degrade with more layers stacked, thus displaying undesired behaviour, residual networks overcome this issue and perform better with more layers added. 
+The proposed solutions revolutionized the machine learning domain, with shortcut connections to mitigate vanishing gradients becoming a default solution in many future architectures, including the transformers for LLMs. We were able to successfully perform the experiment on CIFAR10 dataset as detailed in the paper. 7 out of our 8 trained models coroborrate the findings that while plain nets degrade with more layers stacked, thus displaying undesired behaviour, residual networks overcome this issue and perform better with more layers added. Our final model, ResNet56 displays some unexpected behaviour and has a higher test error rate for no discernable reason.
 
 
 \end{document}
+
+
+
